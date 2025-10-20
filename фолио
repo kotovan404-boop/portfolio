@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Портфолио ретушера</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background: #f8f8f8;
+      margin: 0;
+      padding: 40px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .compare-container {
+      position: relative;
+      width: 90%;
+      max-width: 600px;
+      overflow: hidden;
+      border-radius: 12px;
+      margin-bottom: 40px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .compare-container img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .compare-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 50%;
+      overflow: hidden;
+    }
+
+    .compare-overlay img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .slider {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 4px;
+      height: 100%;
+      background-color: #ffffff;
+      border: 1px solid #ccc;
+      cursor: ew-resize;
+      z-index: 10;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="compare-container">
+    <img src="before.jpg" alt="До" />
+    <div class="compare-overlay">
+      <img src="after.jpg" alt="После" />
+    </div>
+    <div class="slider"></div>
+  </div>
+
+  <script>
+    const container = document.querySelector('.compare-container');
+    const overlay = container.querySelector('.compare-overlay');
+    const slider = container.querySelector('.slider');
+
+    let isActive = false;
+
+    slider.addEventListener('mousedown', () => (isActive = true));
+    slider.addEventListener('mouseup', () => (isActive = false));
+    window.addEventListener('mouseup', () => (isActive = false));
+
+    slider.addEventListener('touchstart', () => (isActive = true));
+    slider.addEventListener('touchend', () => (isActive = false));
+
+    container.addEventListener('mousemove', move);
+    container.addEventListener('touchmove', move);
+
+    function move(e) {
+      if (!isActive) return;
+      let x = e.pageX - container.getBoundingClientRect().left;
+      if (e.touches) x = e.touches[0].pageX - container.getBoundingClientRect().left;
+      x = Math.max(0, Math.min(x, container.offsetWidth));
+      overlay.style.width = x + 'px';
+      slider.style.left = x + 'px';
+    }
+  </script>
+
+</body>
+</html>
